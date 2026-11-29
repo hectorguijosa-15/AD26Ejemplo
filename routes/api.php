@@ -10,6 +10,10 @@ use App\Http\Controllers\Api\LoginController;
 
 Route::post('login', [LoginController::class, 'store']);
 
+Route::options('{all:.*}', function () {
+    return response()->json([], 200);
+});
+
 Route::middleware('auth:sanctum')->group(function (){
 Route::apiResource('categorias', CategoriaController::class);
 Route::apiResource('recetas', RecetaController::class);

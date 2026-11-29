@@ -1,0 +1,31 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\Models\Permission;
+
+class RolSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        /**Administarcion => CRUD
+         * Edito => CRU
+         * Usuario => R
+         * **/
+
+        $admin = Role::create(['name' => 'Administrador']);
+        $editor = Role::create(['name' => 'Editor']);
+        $user = Role::create(['name' => 'Usuario']);
+
+        Permission::create(['name' => 'Crear recetas'])->syncRoles([$admin, $editor]);
+        Permission::create(['name' => 'Editar recetas'])->syncRoles([$admin, $editor]);
+        Permission::create(['name' => 'Eliminar recetas'])->syncRoles([$admin]);
+        Permission::create(['name' => 'Ver recetas'])->syncRoles([$admin, $editor, $user]);
+    }
+}

@@ -22,14 +22,23 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        //Invocar el archivo de RoleSeeder
+        $this->call(RolSeeder::class);
         
 
         User::factory()->create([
             'name' => 'Hector',
             'email' => 'hector12@gmail.com',
-        ]);
+        ])->assignRole('Administrador');
 
-        User::factory(29)->create();
+         User::factory()->create([
+            'name' => 'Iraic Alcantar Alcantar',
+            'email' => 'iraic@itsch.edu.mx',
+        ])->assignRole('Editor');
+
+        User::factory(29)->create()->each(function ($user) {
+            $user->assignRole('Usuario');
+        });
 
         Categoria::factory(10)->create();
         Receta::factory(100)->create();
